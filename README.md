@@ -77,3 +77,10 @@ input order.  Pass a fresh state per batch if you need a clean slate.
 - `MoRangeQuery.process(queries, state) -> list[MoResult]` — answers the
   batch.  Results are returned in the same order as `queries`.
 - `MoResult(query, answer)` — a query paired with its answer.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
